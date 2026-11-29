@@ -1,0 +1,22 @@
+{
+ "name": "Le sapin de Fikou",
+ "short_name": "Sapin de Fikou",
+ "lang": "fr",
+ "display": "standalone",
+ "start_url": "./",
+ "scope": "./",
+ "background_color": "#3d070e",
+ "theme_color": "#3d070e",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
