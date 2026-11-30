@@ -1440,7 +1440,6 @@ function kikiFin(anime){
   const ac=document.getElementById('acteurs');if(!ac||document.getElementById('kiki-fin'))return;
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='kiki-fin';
   g.innerHTML=`<g class="${anime?'kk-saut':''}"><g transform="translate(150 640) scale(.95) rotate(-6 60 80)">${FXKIKI}<g transform="translate(86 74) rotate(14)"><rect x="0" y="0" width="46" height="40" rx="3" fill="#c0142a"/><rect x="19" y="0" width="8" height="40" fill="#f3d27a"/><rect x="-3" y="-8" width="52" height="11" rx="3" fill="#d8202f"/><path d="M23 -8 q-14 -16 -17 -5 q2 6 17 5z M23 -8 q14 -16 17 -5 q-2 6 -17 5z" fill="#f3d27a"/></g></g></g>`;ac.appendChild(g);
-  const m=fxE('div','kiki-mot','Viens chercher ta récompense du jour auprès de moi.');m.id='kiki-mot';if(!anime)m.style.animation='none';document.getElementById('cadre').appendChild(m);
 }
 /* trois cachettes dans l'atelier : seuls le haut de la tête et la houppe jaune dépassent de l'objet qui le cache */
 const KLIEUX=[{id:'kiki-cache-a',cx:61,cy:354,m:1},{id:'kiki-cache-b',cx:372,cy:385,m:-1},{id:'kiki-cache-c',cx:316,cy:276,m:1}];
@@ -1919,7 +1918,7 @@ function montrer(n,premier){
   a.querySelector('.txt').textContent=MOTS[n-1]||'';poseMedia(a,n);try{if(EFFETS[n])EFFETS[n](a,(MOTS[n-1]||'').split('\n'),n)}catch(e){console.error(e)}
   if(window.EXEMPLE){const e=document.createElement('span');e.className='ex';e.textContent='Exemple : ton texte remplacera celui-ci.';a.querySelector('.txt').after(e)}
   const sg=a.querySelector('.sig');if(P.signature){const im=new Image();im.src=P.signature;im.alt='Martin';sg.appendChild(im)}else sg.textContent='Martin';
-  if(!premier||n!==J)a.querySelector('.rec').remove();
+  {const r=a.querySelector('.rec');if(r)r.remove()}
   a.querySelector('.lien2').onclick=fermer;
   scene.appendChild(w);if(geste)w.classList.add('g');{const kg=Math.min(W/390,H/844),h0=scene.offsetHeight||1;scene.style.setProperty('--kz',Math.max(1,Math.min(kg,(H-24)/h0)).toFixed(3))}if(geste){w.style.visibility='hidden';return w}$('voile').onclick=fermer;
   requestAnimationFrame(()=>a.focus({preventScroll:true}));
